@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0d10">
+  <title>Kim Junee · 김준이</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0d10;
+      --ink: #e4e9ec;
+      --muted: #9aafb9;
+      --line: rgba(156, 190, 206, .18);
+      --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 16px/1.85 var(--sans);
+      word-break: keep-all;
+      overflow-wrap: anywhere
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    a:focus-visible {
+      outline: 2px solid #9bcedd;
+      outline-offset: 5px
+    }
+
+    ::selection {
+      background: #53818e;
+      color: #fff
+    }
+
+    button {
+      font: inherit
+    }
+
+    .wrap {
+      width: min(100% - 96px, 1000px);
+      margin-inline: auto
+    }
+
+    .mono {
+      font-family: var(--mono)
+    }
+
+    .site-header {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 29px clamp(25px, 5vw, 80px);
+      font: 12px/1.5 var(--mono);
+      letter-spacing: .045em
+    }
+
+    .brand {
+      color: #e4e9ec;
+      font-weight: 600;
+      white-space: nowrap
+    }
+
+    .nav {
+      display: flex;
+      gap: clamp(16px, 3vw, 36px);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      color: #b0bfc6
+    }
+
+    .nav a:hover,
+    .brand:hover {
+      color: #fff
+    }
+
+    #hero {
+      height: 100svh;
+      min-height: 560px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #0a0d10
+    }
+
+    #view {
+      display: none
+    }
+
+    #ascii {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      overflow: hidden;
+      white-space: pre;
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 12px;
+      font-weight: 400;
+      letter-spacing: 0;
+      font-variant-ligatures: none;
+      user-select: none;
+      pointer-events: none;
+      color: #dce5e8;
+      background: #0a0d10
+    }
+
+    .ocean-fallback {
+      background: radial-gradient(ellipse at 50% 66%, #0a232e 0%, #101d25 25%, #0a0d10 68%) !important
+    }
+
+    .hero-fade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to bottom, transparent 65%, #0a0d1000 76%, #0c151d 100%)
+    }
+
+    .hero-copy {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: max-content;
+      max-width: calc(100% - 40px);
+      text-align: center;
+      pointer-events: none;
+      z-index: 1;
+      isolation: isolate;
+      text-shadow: 0 2px 5px #000, 0 0 32px #0a0d10, 0 0 64px #0a0d10;
+    }
+
+    /* A soft, borderless halo dims only the ocean behind the title. */
+    .hero-copy::before {
+      content: "";
+      position: absolute;
+      inset: -28px -45px;
+      z-index: -1;
+      background: radial-gradient(ellipse at center, rgba(10, 13, 16, .86) 0%, rgba(10, 13, 16, .66) 40%, rgba(10, 13, 16, 0) 76%);
+      filter: blur(20px);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0;
+      /* color: #a5b8c2; */
+      font: 11px/1.6 var(--mono);
+      letter-spacing: .19em;
+      text-transform: uppercase
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(44px, 7vw, 102px);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: 1.1;
+      margin: 16px 0 12px;
+      /* color: #edf1f2 */
+    }
+
+    .hero-copy .subtitle {
+      margin: 0;
+      font: clamp(11px, 1.4vw, 15px)/1.7 var(--mono);
+      /* color: #a8bac4 */
+    }
+
+    .dive {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      font: 11px/1.7 var(--mono);
+      letter-spacing: .12em;
+      color: #d0dde3;
+      white-space: nowrap
+    }
+
+    .dive span {
+      display: block;
+      font-size: 20px;
+      line-height: 1.2;
+      margin-top: 8px;
+      transition: transform .2s
+    }
+
+    .dive:hover span {
+      transform: translateY(5px)
+    }
+
+    #below-surface {
+      position: relative;
+      background: linear-gradient(180deg, #0c151d 0%, #08151f 16%, #07111a 43%, #07101a 70%, #05090e 100%)
+    }
+
+    .zone {
+      padding: 80px 0;
+      position: relative
+    }
+
+    .zone+.zone .wrap {
+      border-top: 1px solid var(--line);
+      padding-top: 64px
+    }
+
+    .zone+.zone {
+      padding-top: 0
+    }
+
+    .zone-head {
+      margin-bottom: 40px
+    }
+
+    .zone-title {
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1.14;
+      font-weight: 450;
+      letter-spacing: -.045em;
+      margin: 0
+    }
+
+    .zone-title small {
+      display: block;
+      font: 11px/1.8 var(--mono);
+      letter-spacing: .12em;
+      color: #849ba9;
+      margin-top: 12px
+    }
+
+    .zone-content {
+      min-width: 0
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px
+    }
+
+    /* .block h3,
+    .music-group h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 16px;
+      color: #b1c7d2
+    } */
+
+    .block h3 span,
+    .music-group h3 span {
+      font: 10px/1.5 var(--mono);
+      letter-spacing: .08em;
+      color: #8198a7;
+      margin-left: 10px
+    }
+
+    .details {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .details li {
+      margin: 0 0 10px
+    }
+
+    /* .details a,
+    .album-list a,
+    .contact-links a {
+      color: #c7dce5;
+      text-decoration: underline;
+      text-decoration-color: #7397a677;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px
+    } */
+
+    .details a:hover,
+    .album-list a:hover,
+    .contact-links a:hover {
+      color: #fff;
+      text-decoration-color: currentColor
+    }
+
+    .awards {
+      list-style: none;
+      padding: 0;
+      margin: 0
+    }
+
+    .awards li {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      margin: 0;
+      font-size: 15px
+    }
+
+    .awards li:first-child {
+      padding-top: 0
+    }
+
+    .music-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px 46px
+    }
+
+    .music-group:last-child {
+      grid-column: 1/-1
+    }
+
+    .music-group:last-child .album-list {
+      columns: 2;
+      column-gap: 46px
+    }
+
+    .album-list {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .album-list li {
+      padding: 8px 0;
+      break-inside: avoid;
+      border-bottom: 1px solid rgba(156, 190, 206, .09);
+      font-size: 14px
+    }
+
+    .album-list a {
+      text-decoration: none;
+      /* color: #c4d1d9; */
+      display: block
+    }
+
+    .album-list a:hover {
+      color: #fff
+    }
+
+    .music-title {
+      margin: 54px 0 24px;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -.04em
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 26px;
+      font: 13px/1.8 var(--mono);
+      overflow-wrap: anywhere
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 44px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: #83949e;
+      font: 11px/1.7 var(--mono)
+    }
+
+    .footer a:hover {
+      color: #fff
+    }
+
+    h4 {
+      margin: 0 0 12px;
+    }
+
+    /* Mobile layout: keep all four navigation links visible without a menu. */
+    @media(max-width:720px) {
+      html {
+        scroll-padding-top: 20px;
+        -webkit-text-size-adjust: 100%
+      }
+
+      body {
+        font-size: 15px;
+        line-height: 1.75
+      }
+
+      .wrap {
+        width: auto;
+        margin-inline: max(22px, env(safe-area-inset-left)) max(22px, env(safe-area-inset-right))
+      }
+
+      .site-header {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: max(16px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left));
+        font-size: 12px
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        justify-self: center;
+        min-height: 30px;
+        letter-spacing: .12em
+      }
+
+      .nav {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        justify-content: stretch;
+        text-align: center;
+        border-bottom: 1px solid var(--line);
+        font-size: 11px
+      }
+
+      .nav a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        letter-spacing: 0
+      }
+
+      #hero {
+        height: 100svh;
+        min-height: 490px
+      }
+
+      .hero-copy::before {
+        inset: -22px -28px;
+        filter: blur(9px)
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(40px, 12.5vw, 76px);
+        margin: 10px 0 9px;
+        letter-spacing: -.065em
+      }
+
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: .14em
+      }
+
+      .hero-copy .subtitle {
+        font-size: 12px;
+        line-height: 1.55
+      }
+
+      .dive {
+        bottom: calc(18px + env(safe-area-inset-bottom));
+        min-height: 44px;
+        padding: 8px 18px;
+        font-size: 10px;
+        text-shadow: 0 1px 6px #0a0d10
+      }
+
+      .dive span {
+        margin-top: 4px;
+        font-size: 21px
+      }
+
+      .hero-fade {
+        background: linear-gradient(to bottom, transparent 66%, #0c151d 100%)
+      }
+
+      .zone {
+        padding: 50px 0 48px;
+        min-height: 0
+      }
+
+      .zone+.zone {
+        padding-top: 0
+      }
+
+      .zone+.zone .wrap {
+        padding-top: 36px
+      }
+
+      .zone-head {
+        margin-bottom: 28px
+      }
+
+      .zone-title {
+        font-size: 36px;
+        line-height: 1.12
+      }
+
+      .zone-title small {
+        font-size: 11px;
+        margin-top: 8px
+      }
+
+      .zone-content {
+        margin-left: 0
+      }
+
+      .two-col,
+      .music-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px
+      }
+
+      .block,
+      .music-group {
+        min-width: 0
+      }
+
+      .block h3,
+      .music-group h3 {
+        margin-bottom: 12px
+      }
+
+      .details li {
+        margin-bottom: 8px
+      }
+
+      .details li:last-child {
+        margin-bottom: 0
+      }
+
+      .awards li {
+        margin: 0;
+        padding: 12px 0
+      }
+
+      .music-group:last-child .album-list {
+        columns: 1
+      }
+
+      .music-title {
+        margin: 34px 0 20px
+      }
+
+      .album-list li {
+        padding: 0;
+        font-size: 15px
+      }
+
+      .album-list a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 9px 0;
+        line-height: 1.5;
+        overflow-wrap: anywhere
+      }
+
+      .contact-links {
+        flex-direction: column;
+        gap: 0;
+        font-size: 14px
+      }
+
+      .contact-links a {
+        min-height: 44px;
+        display: flex;
+        align-items: center
+      }
+
+      .footer {
+        font-size: 11px;
+        align-items: center;
+        padding: 14px 0 calc(24px + env(safe-area-inset-bottom))
+      }
+
+      .footer a {
+        min-height: 44px;
+        display: flex;
+        align-items: center
+      }
+    }
+
+    @media(max-width:360px) {
+      .wrap {
+        margin-inline: 18px
+      }
+
+      .site-header {
+        padding-inline: 16px
+      }
+
+      .nav {
+        font-size: 10px
+      }
+
+      .hero-copy h1 {
+        font-size: 42px
+      }
+
+      .footer {
+        font-size: 10px
+      }
+    }
+
+    @media(max-height:500px) and (orientation:landscape) {
+      #hero {
+        min-height: 390px
+      }
+
+      .hero-copy h1 {
+        font-size: 44px;
+        margin: 7px 0
+      }
+
+      .site-header {
+        padding-block: 12px
+      }
+
+      .dive {
+        bottom: 8px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- <header class="site-header">
+    <a class="brand" href="#hero">KIM JUNEE</a>
+    <nav class="nav" aria-label="주 메뉴"><a href="#about">About</a><a href="#academic">Academic</a><a
+        href="#interests">Interests</a><a href="#contact">Contact</a></nav>
+  </header> -->
+  <main>
+    <section id="hero" aria-labelledby="hero-title">
+      <canvas id="view" aria-hidden="true"></canvas>
+      <div id="ascii" aria-hidden="true"></div>
+      <div class="hero-fade" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">김준이 / KAIST 25</p>
+        <h1 id="hero-title">Kim Junee</h1>
+        <p class="subtitle">ㅡ</p>
+      </div>
+      <a class="dive" href="#about">SCROLL TO DIVE</a>
+    </section>
+    <div id="below-surface">
+      <section class="zone" id="about">
+        <div class="wrap">
+          <div class="zone-head">
+            <h2 class="zone-title">About</h2>
+          </div>
+          <div class="zone-content">
+            <div class="block">
+              <ul class="details">
+                <li>김준이 (Kim Junee) KAIST 25</li>
+                <li>2007. 02. 17. He/Him</li>
+                <li><a href="https://www.16personalities.com/ko/%EC%84%B1%EA%B2%A9%EC%9C%A0%ED%98%95-intp">INTP</a> 무교
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="zone" id="academic">
+        <div class="wrap">
+          <div class="zone-head">
+            <h2 class="zone-title">Academic</h2>
+          </div>
+          <div class="zone-content">
+            <div class="two-col">
+              <div class="block">
+                <h3>학업</h3>
+                <ul class="details">
+                  <li>서이초 / 서운중 / KSA 23 / KAIST 25 (SoC)</li>
+                  <li>서울교대 / 한양대 / 서울대 영재원</li>
+                </ul>
+              </div>
+              <div class="block">
+                <h3>수상 실적 </h3>
+                <ul class="details">
+                  <li>제52회 과학의 날 과학기술정보통신부 장관상</li>
+                  <li>제1회 서운중학교 과학정보코딩 대회 금상</li>
+                  <li>2024년 <a href="https://koi.or.kr/">한국정보올림피아드</a> 2차 대회 동상</li>
+                  <li>제30회 <a href="https://humantech.samsung.com/saitext/index.jsp">삼성휴먼테크논문대상</a> 은상</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="zone" id="interests">
+        <div class="wrap">
+          <div class="zone-head">
+            <h2 class="zone-title">Interests</h2>
+          </div>
+          <div class="zone-content">
+            <div class="block">
+              <h3>취미</h3>
+              <ul class="details">
+                <li>베이스 / 기타 <a href="https://www.instagram.com/twilight._.kaist/">@twilight._.kaist</a></li>
+                <li>스케이트보드 <a href="https://www.instagram.com/kaist_kaki_/">@kaist_kaki_</a></li>
+                <li>웹개발</li>
+              </ul>
+            </div>
+            <h3>음악 취향</h3>
+            <div class="music-grid">
+              <div class="music-group">
+                <h4>국내 힙합</h4>
+                <ul class="album-list">
+                  <li><a href="https://open.spotify.com/album/5I2IjvBDa9nJ9F5GOLZIyy">기리보이 – 치명적인 앨범 III</a></li>
+                  <li><a href="https://open.spotify.com/album/0fMEdEjJHaK4IAIZ7xM7pp">기리보이 – 영화같게</a></li>
+                  <li><a href="https://open.spotify.com/album/3zNOCJUMp0IOEREqInMhug">창모 – UGRS</a></li>
+                  <li><a href="https://open.spotify.com/album/4IHCSMFeslFxWyvGJk6vwI">Jvcki Wai – Enchanted
+                      Propaganda</a></li>
+                  <li><a href="https://open.spotify.com/album/2ZcI7Sbm7s2yz8l8wvIyUq">빈지노 – NOWITZKI</a></li>
+                  <li><a href="https://open.spotify.com/album/7hFjISvuzhZauC3EK66GuG">양홍원 – SLOWMO</a></li>
+                  <li><a href="https://open.spotify.com/album/2TJE6Xv4CZ5560So8iC48N">식케이, Lil Moshpit - K-FLIP</a></li>
+                </ul>
+              </div>
+              <div class="music-group">
+                <h4>국내 락</h4>
+                <ul class="album-list">
+                  <li><a href="https://open.spotify.com/album/6Knnr9SwfB0kyFoMa4rNQ1">실리카겔 – POWER ANDRE 99</a></li>
+                  <li><a href="https://open.spotify.com/album/2gli6cmeeDbvLcUpxIaH02">실리카겔 – 실리카겔</a></li>
+                  <li><a href="https://open.spotify.com/album/6BS3zt0gQalEc1R6hVuFP6">새소년 - 비적응</a></li>
+                  <li><a href="https://open.spotify.com/album/4FwmcYifcotubYMTvcfgbm">Erotic Worms Exhibition - 아나토미</a>
+                  </li>
+                  <li><a href="https://open.spotify.com/album/6euOA9dVGPx4j7ULn9jIlP">봉제인간 - 12가지 말들</a></li>
+                  <li><a href="https://open.spotify.com/album/5IyHtkKQvafw7bQYFnx4FO">파란노을 - To See the Next Part of the
+                      Dream</a></li>
+                </ul>
+              </div>
+              <div class="music-group">
+                <h4>기타</h4>
+                <ul class="album-list">
+                  <li><a href="https://open.spotify.com/album/2xEH7SRzJq7LgA0fCtTlxH">아이유 – Love poem</a></li>
+                  <li><a href="https://open.spotify.com/album/72657rD0E5qtjgwNi0R5Nm">헤이즈 – 만추</a></li>
+                  <li><a href="https://open.spotify.com/album/4N1fROq2oeyLGAlQ1C1j18">NewJeans – Get Up</a></li>
+                  <li><a href="https://open.spotify.com/album/7zY2ieneVxxTqhdY9c6Jio">김뜻돌 – 꿈에서 걸려온 전화</a></li>
+                  <li><a href="https://open.spotify.com/album/5GNT59CGeb4NSnjUk592pF">김사월 - 헤븐</a></li>
+                  <li><a href="https://open.spotify.com/album/4iLo2HykYzbHw6MWSTg4vp">공중도둑 - 무너지기</a></li>
+                  <li><a href="https://open.spotify.com/album/4W4gNYa4tt3t8V6FmONWEK">Men I Trust – Oncle Jazz</a></li>
+                  <li><a href="https://open.spotify.com/album/4oT4YRVe43ESrT9rx2LKCM">Nujabes - Luv(sic) Hexalogy</a>
+                  </li>
+                  <li><a href="https://open.spotify.com/album/4m2880jivSbbyEGAKfITCa">Daft Punk - Random Access
+                      Memories</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="zone" id="contact">
+        <div class="wrap">
+          <div class="zone-head">
+            <h2 class="zone-title">Contact</h2>
+          </div>
+          <div class="zone-content">
+            <div class="contact-links"><a href="https://www.instagram.com/juneekim7">IG: @juneekim7</a><a
+                href="tel:010-4169-4226">010-4169-4226</a><a href="mailto:juneekim7@gmail.com">juneekim7@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer class="wrap footer"><span>Kim Junee</span><a href="#hero">↑ Back to surface</a></footer>
+    </div>
+  </main>
+  <script>
+
+    'use strict'
+    // Change simulation settings here (not exposed in the UI).
+    const CONFIG = {
+      waveHeight: 1.5, // multiplier
+      sunElevation: 70, // degrees
+      glitterIntensity: 3.0, // multiplier
+      playbackSpeed: 0.6, // multiplier
+      choppiness: 0.85, // horizontal displacement strength
+      foamIntensity: 0.9, // whitecap opacity multiplier
+      foamThreshold: 0.8, // larger values produce more whitecaps
+      asciiFontSize: 11, // pixels; smaller values increase character resolution
+      asciiLineHeight: 15, // pixels
+      asciiTopScale: 0.7, // glyph size multiplier at the top
+      asciiBottomScale: 1.65, // glyph size multiplier at the bottom
+      asciiPerspectiveCurve: 1.4, // 1 = linear; >1 = stronger growth near the bottom
+      asciiFPS: 24, // maximum ASCII frame rate
+      asciiSamples: 3, // supersampling per character axis (1 or 2 recommended)
+      asciiRamp: " .,;-~≈=+*JK#%@",
+      asciiExposure: 1.20,
+      asciiGamma: 0.85,
+      asciiSky: false, // true draws a subtle ASCII sky; false leaves it blank
+      asciiColor: true, // false restores monochrome ASCII
+      asciiColorSaturation: 1, // 0 = grayscale, 1 = original scene colors
+      asciiColorBrightness: 0.8, // RGB brightness compensation for sparse glyphs
+      asciiForeground: "#dce5e8",
+      asciiBackground: "#0a0d10"
+    }
+    // Standalone WebGL2 renderer; two directional spectral cascades, CPU radix-2 IFFT.
+    const canvas = document.getElementById('view'), gl = canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: false })
+    function fail(message) {
+      console.warn(message)
+      // A still, procedural ASCII illustration for browsers without WebGL2.
+      // This is a fallback only; the normal renderer below uses the original FFT.
+      const target = document.getElementById('ascii')
+      target.classList.add('ocean-fallback'); target.replaceChildren()
+      const fallback = document.createElement('canvas'); target.appendChild(fallback)
+      const ctx = fallback.getContext('2d'); if (!ctx) return
+      function paint() {
+        const w = target.clientWidth, h = target.clientHeight, dpr = Math.min(2, devicePixelRatio || 1)
+        fallback.width = Math.round(w * dpr); fallback.height = Math.round(h * dpr)
+        fallback.style.width = w + 'px'; fallback.style.height = h + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+        ctx.fillStyle = CONFIG.asciiBackground; ctx.fillRect(0, 0, w, h)
+        const font = getComputedStyle(target).fontFamily, ramp = CONFIG.asciiRamp
+        for (let y = h * .405; y < h;) {
+          const p = y / h, scale = CONFIG.asciiTopScale + (CONFIG.asciiBottomScale - CONFIG.asciiTopScale) * Math.pow(p, CONFIG.asciiPerspectiveCurve)
+          const fs = CONFIG.asciiFontSize * scale, dy = CONFIG.asciiLineHeight * scale
+          ctx.font = fs + 'px ' + font; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'
+          const dx = ctx.measureText('M').width, q = Math.max(.025, (p - .39) / .61), z = 2.6 / (q + .035), fade = Math.min(1, q * 9)
+          for (let x = dx / 2; x < w; x += dx) {
+            const u = (x - w / 2) / w * z * 2.5, v = z * 2.4
+            const wave = Math.sin(v + 1.4 * Math.sin(u * .82) + .3 * Math.sin(u * 3.1)) + .44 * Math.sin(v * 2.4 - u * .93) + .16 * Math.cos(u * 8.1 + v * 4.1)
+            const crest = Math.pow(Math.max(0, (wave + .16) / 1.7), 2.8), spec = Math.exp(-Math.pow((x / w - .44) / (.055 + q * .15), 2)) * Math.pow(Math.max(0, Math.sin(v * 1.65 + u * 2.7)), 10)
+            const lum = Math.min(1, (.14 + .20 * (wave + 1.6) / 3.2 + .38 * crest + .35 * spec) * fade)
+            const glyph = ramp[Math.round(lum * (ramp.length - 1))]; if (glyph === ' ') continue
+            const a = Math.min(1, .25 + .6 * crest + .7 * spec) * fade
+            ctx.fillStyle = CONFIG.asciiColor ? `rgba(${Math.round(44 + 114 * crest + 155 * spec)},${Math.round(91 + 108 * crest + 102 * spec)},${Math.round(123 + 93 * crest + 50 * spec)},${a})` : CONFIG.asciiForeground
+            ctx.fillText(glyph, x, y)
+          }
+          y += dy
+        }
+      }
+      paint(); addEventListener('resize', paint, { passive: true })
+    }
+    if (!gl) { fail('WebGL2를 지원하지 않는 환경입니다.') } else try { main() } catch (e) { fail(e); console.error(e) }
+    function main() {
+      const N = 128, NN = N * N, TAU = 2 * Math.PI, G = 9.81; let seed = 1729
+      function rnd() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return (seed + .5) / 4294967296 }
+      function gaussian() { return Math.sqrt(-2 * Math.log(rnd())) * Math.cos(TAU * rnd()) }
+      const rev = new Uint16Array(N), cs = new Float64Array(N), sn = new Float64Array(N)
+      for (let i = 0; i < N; i++) { let j = i, r = 0; for (let k = 1; k < N; k *= 2) { r = (r << 1) | (j & 1); j >>= 1 } rev[i] = r; cs[i] = Math.cos(TAU * i / N); sn[i] = Math.sin(TAU * i / N) }
+      function ifftLine(re, im, offset, stride) { for (let j = 0; j < N; j++) { const k = rev[j]; if (k > j) { let a = offset + j * stride, b = offset + k * stride, t = re[a]; re[a] = re[b]; re[b] = t; t = im[a]; im[a] = im[b]; im[b] = t } } for (let len = 2; len <= N; len *= 2) { let half = len / 2, step = N / len; for (let i = 0; i < N; i += len)for (let j = 0; j < half; j++) { let a = offset + (i + j) * stride, b = a + half * stride, w = j * step, rr = re[b] * cs[w] - im[b] * sn[w], ii = re[b] * sn[w] + im[b] * cs[w]; re[b] = re[a] - rr; im[b] = im[a] - ii; re[a] += rr; im[a] += ii } } }
+      function cascade(L, peak, spread, rms, choppy = false) {
+        let modes = [], re = new Float64Array(NN), im = new Float64Array(NN), out = new Float32Array(NN * (choppy ? 4 : 1)), dr = new Float64Array(choppy ? NN : 0), di = new Float64Array(choppy ? NN : 0), energy = 0; for (let j = 1; j < N / 2; j++) {
+          let kz = TAU * j / L; for (let i = 0; i < N; i++) {
+            if (i === N / 2) continue; let kx = TAU * (i < N / 2 ? i : i - N) / L, k = Math.hypot(kx, kz), dir = kz / k
+            // Band-limited directional spectrum; only +z traveling modes. Opposite modes are conjugates, not independent waves.
+            let p = Math.exp(-0.5 * Math.pow(Math.log(k / peak) / .60, 2)) * Math.pow(dir, spread) / Math.pow(k / peak, 1.25) * Math.exp(-Math.pow(k / (TAU * N / L * .34), 4))
+            let a = gaussian() * Math.sqrt(p), b = gaussian() * Math.sqrt(p); energy += 2 * (a * a + b * b); modes.push([j * N + i, ((N - j) % N) * N + (N - i) % N, a, b, Math.sqrt(G * k), kx / k, kz / k])
+          }
+        }
+        let scale = rms * NN / Math.sqrt(energy); for (let m of modes) { m[2] *= scale; m[3] *= scale }
+        let tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, choppy ? gl.RGBA32F : gl.R32F, N, N); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT)
+        return {
+          L, tex, update(t, unit) {
+            re.fill(0); im.fill(0); if (choppy) { dr.fill(0); di.fill(0) }
+            for (let [a, b, x, y, w, kx, kz] of modes) {
+              let c = Math.cos(w * t), s = Math.sin(w * t), r = x * c + y * s, v = y * c - x * s; re[a] = r; im[a] = v; re[b] = r; im[b] = -v
+              // Pack the two real horizontal displacements into one complex inverse FFT.
+              // D(k) = i * normalize(k) * H(k), so vertices converge at the crests.
+              if (choppy) { dr[a] = -kx * v - kz * r; di[a] = kx * r - kz * v; dr[b] = -kx * v + kz * r; di[b] = -kx * r - kz * v }
+            }
+            for (let i = 0; i < N; i++) { ifftLine(re, im, i * N, 1); if (choppy) ifftLine(dr, di, i * N, 1) }
+            for (let i = 0; i < N; i++) { ifftLine(re, im, i, N); if (choppy) ifftLine(dr, di, i, N) }
+            for (let i = 0; i < NN; i++) { if (choppy) { out[4 * i] = re[i] / NN; out[4 * i + 1] = dr[i] / NN; out[4 * i + 2] = di[i] / NN; out[4 * i + 3] = 1 } else out[i] = re[i] / NN }
+            gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, N, N, choppy ? gl.RGBA : gl.RED, gl.FLOAT, out)
+          }
+        }
+      }
+
+      const large = cascade(64, .85, 38, .28, true), small = cascade(9, 5.8, 5, .025)
+      function program(v, f) { function compile(type, src) { let s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s } let p = gl.createProgram(); gl.attachShader(p, compile(gl.VERTEX_SHADER, v)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); return p }
+      const header = `#version 300 es\nprecision highp float;\nprecision highp int;\n`
+      const common = `uniform highp sampler2D h0,h1; uniform float amp,sunAngle,glitter,time,chop,foamIntensity,foamThreshold; uniform vec3 eye,forward,right,up; uniform vec2 screen; uniform float tangent;
+        vec3 sampleWave(highp sampler2D tex,vec2 p,float L){vec2 uv=p/L*128.;ivec2 i=ivec2(floor(uv));vec2 f=fract(uv);ivec2 a=(i%128+128)%128,b=(a+ivec2(1))%128;return mix(mix(texelFetch(tex,a,0).rgb,texelFetch(tex,ivec2(b.x,a.y),0).rgb,f.x),mix(texelFetch(tex,ivec2(a.x,b.y),0).rgb,texelFetch(tex,b,0).rgb,f.x),f.y);}
+        float ripple(vec2 p){return sampleWave(h1,p,9.).r*sqrt(amp);}
+        vec3 surface(vec2 p){vec3 w=sampleWave(h0,p,64.)*amp;return vec3(p.x+chop*w.g,w.r,p.y+chop*w.b);}
+        vec3 sunDir(){return vec3(normalize(vec2(-.19,-1.)).x*cos(sunAngle),sin(sunAngle),normalize(vec2(-.19,-1.)).y*cos(sunAngle));}
+        vec3 sky(vec3 d){float y=max(d.y,0.);vec3 c=mix(vec3(.70,.82,.88),vec3(.19,.47,.68),pow(y,.52));float q=max(dot(d,sunDir()),0.);c+=vec3(.24,.16,.07)*pow(q,14.);return c;}
+        vec3 tonemap(vec3 c){return pow(clamp(c,0.,1.),vec3(.87));}
+        float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+        float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}
+        `
+      const skyP = program(header + `out vec2 uv;void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));uv=p*2.-1.;gl_Position=vec4(uv,0,1);}`, header + common + `in vec2 uv;out vec4 frag;void main(){vec3 d=normalize(forward+right*uv.x*screen.x/screen.y*tangent+up*uv.y*tangent);float q=dot(d,sunDir());vec3 c=sky(d)+vec3(1.,.82,.51)*smoothstep(.99982,.99996,q)*1.5;frag=vec4(tonemap(c),0.);}`)
+      const meshP = program(header + common + `layout(location=0)in vec2 pos;out vec3 world;out vec2 param;void main(){param=pos;world=surface(pos);vec3 v=world-eye;float z=dot(v,forward);float a=screen.x/screen.y;gl_Position=vec4(dot(v,right)/(tangent*a),dot(v,up)/tangent,1.00015*z-.200015,z);}`, header + common + `in vec3 world;in vec2 param;out vec4 frag;void main(){vec2 p=param;vec3 V=normalize(eye-world);float dist=length(eye-world);vec3 c;
+        // Tangents in the undeformed FFT coordinates; account for horizontal compression.
+        float e=.30;vec2 ex=vec2(e,0),ez=vec2(0,e);vec3 tx=(surface(p+ex)-surface(p-ex))/(2.*e),tz=(surface(p+ez)-surface(p-ez))/(2.*e);
+        float J=tx.x*tz.z-tx.z*tz.x;
+        float h=sampleWave(h0,p,64.).r*amp;
+        float dr=.12;tx.y+=(ripple(p+vec2(dr,0))-ripple(p-vec2(dr,0)))/(2.*dr);tz.y+=(ripple(p+vec2(0,dr))-ripple(p-vec2(0,dr)))/(2.*dr);
+        vec3 normal=cross(tz,tx);vec3 N=normalize(vec3(normal.x,max(abs(normal.y),.035),normal.z));float facing=max(dot(N,V),0.);float F=.025+.975*pow(1.-facing,5.);vec3 R=reflect(-V,N);vec3 base=vec3(.024,.20,.28);base*=.80+.22*max(dot(N,sunDir()),0.);c=mix(base,sky(R),F);vec3 H=normalize(V+sunDir());float nh=max(dot(N,H),0.);float spec=pow(nh,250.)*2.6+pow(nh,850.)*3.4+pow(nh,48.)*.20;float detail=noise(p*20.+vec2(0.,-time*.1));c+=vec3(1.,.84,.56)*spec*glitter*(.65+.65*detail);
+        // Whitecaps form when the horizontal mapping compresses at elevated crests.
+        float compression=1.-smoothstep(foamThreshold-.27,foamThreshold+.13,J);
+        float crest=smoothstep(.03,.30,h);
+        vec2 fp=p*3.5-vec2(.08,.45)*time;
+        float patches=.58*noise(fp)+.30*noise(fp*2.7)+.12*noise(fp*7.5);
+        float flecks=smoothstep(.28,.69,patches+compression*.24);
+        float bubbles=noise(fp*13.);
+        float foam=clamp(compression*crest*flecks*foamIntensity,0.,.97);
+        foam*=1.-.65*smoothstep(75.,210.,dist);
+        vec3 whitecap=mix(vec3(.62,.78,.81),vec3(.97,.99,.98),smoothstep(.18,.85,bubbles));
+        c=mix(c,whitecap,foam);
+        float fog=1.-exp(-dist*.004);c=mix(c,sky(normalize(vec3(world.x-eye.x,.02,world.z-eye.z))),fog);frag=vec4(tonemap(c),1);}`)
+      // Widen the grid toward the horizon and allocate extra rows near the camera.
+      const NX = 320, NZ = 300, verts = [], idx = []
+      for (let j = 0; j <= NZ; j++) { let u = j / NZ, z = 12 - 612 * Math.pow(u, 3.15), width = 22 + Math.max(0, -z) * 1.25; for (let i = 0; i <= NX; i++)verts.push((2 * i / NX - 1) * width, z) }
+      for (let j = 0; j < NZ; j++)for (let i = 0; i < NX; i++) { let a = j * (NX + 1) + i, b = a + NX + 1; idx.push(a, b, a + 1, a + 1, b, b + 1) }
+      const vao = gl.createVertexArray(); gl.bindVertexArray(vao); const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(idx), gl.STATIC_DRAW); const empty = gl.createVertexArray()
+      let running = true, t = 0, last = performance.now(), frame = 0
+      let oceanVisible = true
+      const motion = matchMedia("(prefers-reduced-motion: reduce)")
+      const observer = new IntersectionObserver(([entry]) => { oceanVisible = entry.isIntersecting })
+      observer.observe(document.getElementById("hero"))
+      const loc = new Map(); function uniform(p, n) { if (!loc.has(p)) loc.set(p, new Map()); let m = loc.get(p); if (!m.has(n)) m.set(n, gl.getUniformLocation(p, n)); return m.get(n) }
+      function set(p) { gl.useProgram(p); const f = (n, v) => gl.uniform1f(uniform(p, n), v), v3 = (n, x, y, z) => gl.uniform3f(uniform(p, n), x, y, z); gl.uniform1i(uniform(p, 'h0'), 0); gl.uniform1i(uniform(p, 'h1'), 1); f('amp', CONFIG.waveHeight); f('sunAngle', CONFIG.sunElevation * Math.PI / 180); f('glitter', CONFIG.glitterIntensity); f('chop', CONFIG.choppiness); f('foamIntensity', CONFIG.foamIntensity); f('foamThreshold', CONFIG.foamThreshold); f('time', t); f('tangent', Math.tan(55 * Math.PI / 360)); gl.uniform2f(uniform(p, 'screen'), viewWidth, viewHeight); let angle = .105; v3('eye', 0, 3.5, 9.5); v3('forward', 0, -Math.sin(angle), -Math.cos(angle)); v3('right', 1, 0, 0); v3('up', 0, Math.cos(angle), -Math.sin(angle)) }
+      // Render the original 3D scene into a small, offscreen WebGL buffer.
+      // Each glyph covers a perspective-scaled screen cell; projection uses the physical
+      // viewport aspect ratio, NOT the character grid's aspect ratio.
+      const ascii = document.getElementById('ascii')
+      ascii.style.fontSize = CONFIG.asciiFontSize + 'px'; ascii.style.lineHeight = CONFIG.asciiLineHeight + 'px'
+      ascii.style.color = CONFIG.asciiForeground; ascii.style.background = CONFIG.asciiBackground
+      const measure = document.createElement('span'); measure.textContent = 'MMMMMMMMMM'; measure.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:inherit'; ascii.appendChild(measure)
+      const cellWidth = measure.getBoundingClientRect().width / 10; measure.remove()
+      // Draw individual colored ASCII glyphs on a separate 2D canvas. This avoids
+      // allocating thousands of DOM spans on every animation frame.
+      const glyphCanvas = document.createElement('canvas')
+      glyphCanvas.style.display = 'block'; ascii.appendChild(glyphCanvas)
+      const glyphCtx = glyphCanvas.getContext('2d', { alpha: false })
+      const fontFamily = getComputedStyle(ascii).fontFamily
+      let glyphDPR = 0
+      function prepareGlyphCanvas() {
+        glyphDPR = renderDPR()
+        glyphCanvas.style.width = viewWidth + 'px'; glyphCanvas.style.height = viewHeight + 'px'
+        glyphCanvas.width = Math.max(1, Math.round(viewWidth * glyphDPR))
+        glyphCanvas.height = Math.max(1, Math.round(viewHeight * glyphDPR))
+        glyphCtx.setTransform(glyphCanvas.width / viewWidth, 0, 0, glyphCanvas.height / viewHeight, 0, 0)
+        glyphCtx.font = CONFIG.asciiFontSize + 'px ' + fontFamily
+        glyphCtx.textAlign = 'center'; glyphCtx.textBaseline = 'middle'
+      }
+      function glyphColor(r, g, b) {
+        const l = .2126 * r + .7152 * g + .0722 * b
+        const sat = CONFIG.asciiColorSaturation, gain = CONFIG.asciiColorBrightness
+        const channel = v => Math.round(Math.max(0, Math.min(255, (l + (v - l) * sat) * gain)))
+        return `rgb(${channel(r)},${channel(g)},${channel(b)})`
+      }
+      // Limit raster cost on narrow screens without changing the wave spectrum.
+      const mobile = matchMedia('(max-width: 720px), (pointer: coarse)')
+      const renderDPR = () => mobile.matches ? Math.min(2, window.devicePixelRatio || 1) : (window.devicePixelRatio || 1)
+      const renderSamples = () => Math.max(1, Math.min(mobile.matches ? 2 : 4, Math.round(CONFIG.asciiSamples)))
+      let samples = renderSamples()
+      let layout = [], viewWidth = 1, viewHeight = 1, pixels = null, prevT = -1, lastDraw = -Infinity, dirty = true
+      function perspectiveScale(y, height) {
+        const p = Math.max(0, Math.min(1, y / height))
+        const top = Math.max(.1, CONFIG.asciiTopScale), bottom = Math.max(.1, CONFIG.asciiBottomScale)
+        return top + (bottom - top) * Math.pow(p, Math.max(.01, CONFIG.asciiPerspectiveCurve))
+      }
+      function makeLayout(width, height) {
+        const result = []
+        for (let top = 0; top < height;) {
+          // Use the row midpoint so glyph sizes and spacing change together.
+          let scale = perspectiveScale(top, height)
+          scale = perspectiveScale(top + CONFIG.asciiLineHeight * scale / 2, height)
+          const rowHeight = Math.max(1, CONFIG.asciiLineHeight * scale)
+          const end = Math.min(height, top + rowHeight)
+          const columns = Math.max(1, Math.round(width / Math.max(1, cellWidth * scale)))
+          result.push({ top, end, center: top + rowHeight / 2, columns, width: width / columns, fontSize: CONFIG.asciiFontSize * scale })
+          top = end
+        }
+        return result
+      }
+      function resize() {
+        const width = Math.max(1, ascii.clientWidth), height = Math.max(1, ascii.clientHeight)
+        if (layout.length && width === viewWidth && height === viewHeight && glyphDPR === renderDPR() && samples === renderSamples()) return
+        samples = renderSamples(); viewWidth = width; viewHeight = height; layout = makeLayout(width, height)
+        // Uniform source raster at the finest glyph scale; sample each variable-sized
+        // cell in screen coordinates so the original 3D projection is not warped.
+        const finest = Math.max(.1, Math.min(CONFIG.asciiTopScale, CONFIG.asciiBottomScale))
+        const limit = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)
+        canvas.width = Math.min(limit, Math.max(1, Math.ceil(width / Math.max(1, cellWidth * finest) * samples)))
+        canvas.height = Math.min(limit, Math.max(1, Math.ceil(height / Math.max(1, CONFIG.asciiLineHeight * finest) * samples)))
+        pixels = new Uint8Array(canvas.width * canvas.height * 4); prepareGlyphCanvas(); dirty = true
+      }
+      function toASCII() {
+        const w = canvas.width, h = canvas.height, ramp = CONFIG.asciiRamp, ss = samples * samples
+        gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, pixels)
+        glyphCtx.fillStyle = CONFIG.asciiBackground; glyphCtx.fillRect(0, 0, viewWidth, viewHeight)
+        for (const row of layout) {
+          glyphCtx.font = row.fontSize + 'px ' + fontFamily
+          for (let x = 0; x < row.columns; x++) {
+            let sum = 0, peak = 0, water = 0, red = 0, green = 0, blue = 0, weight = 0
+            for (let dy = 0; dy < samples; dy++)for (let dx = 0; dx < samples; dx++) {
+              const px = Math.min(w - 1, Math.floor((x + (dx + .5) / samples) * row.width / viewWidth * w))
+              const py = Math.min(h - 1, Math.floor((row.top + (dy + .5) / samples * (row.end - row.top)) / viewHeight * h))
+              const i = ((h - 1 - py) * w + px) * 4
+              const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2]
+              const l = (.2126 * r + .7152 * g + .0722 * b) / 255
+              const ocean = pixels[i + 3] > 127
+              const value = ocean ? l : (CONFIG.asciiSky ? Math.max(0, (l - .40) * .30) : 0)
+              if (ocean) water++
+              sum += value; peak = Math.max(peak, value)
+              if (ocean || CONFIG.asciiSky) {
+                const q = .2 + value
+                red += r * q; green += g * q; blue += b * q; weight += q
+              }
+            }
+            let value = sum / ss
+            if (water) { value = .82 * value + .18 * peak; value = Math.pow(Math.min(1, value * CONFIG.asciiExposure), CONFIG.asciiGamma) }
+            const ch = ramp[Math.min(ramp.length - 1, Math.max(0, Math.round(value * (ramp.length - 1))))]
+            if (ch === ' ') continue
+            glyphCtx.fillStyle = CONFIG.asciiColor && weight > 0 ? glyphColor(red / weight, green / weight, blue / weight) : CONFIG.asciiForeground
+            glyphCtx.fillText(ch, (x + .5) * row.width, row.center)
+          }
+        }
+      }
+      function draw(now) {
+        requestAnimationFrame(draw); let dt = Math.min(.1, Math.max(0, (now - last) / 1000)); last = now; if (!oceanVisible || document.hidden) return; if (running && !motion.matches) t += dt * CONFIG.playbackSpeed; resize()
+        if (!dirty && t === prevT) return; if (!dirty && now - lastDraw < 1000 / (mobile.matches ? Math.min(20, CONFIG.asciiFPS) : CONFIG.asciiFPS) - 1) return; lastDraw = now; dirty = false
+        const w = canvas.width, h = canvas.height; gl.viewport(0, 0, w, h)
+        if (t !== prevT) { large.update(t, 0); small.update(t, 1); prevT = t }
+        gl.disable(gl.DEPTH_TEST); set(skyP); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); set(meshP); gl.bindVertexArray(vao); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_INT, 0); toASCII()
+      } requestAnimationFrame(draw)
+    }
+
+  </script>
+
+</body>
+
+</html>
